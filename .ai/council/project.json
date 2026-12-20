@@ -1,5 +1,69 @@
 {
   "schema": 1,
   "profile": "python",
-  "test_command": "python3 -m unittest discover -s tests -v && bash -n ai-council .ai/scripts/quality-gate.sh && python3 -m json.tool .devcontainer/devcontainer.json >/dev/null"
+  "test_command": "python3 -m unittest discover -s tests -v && bash -n ai-council .ai/scripts/quality-gate.sh && python3 -m json.tool .devcontainer/devcontainer.json >/dev/null",
+  "delivery": {
+    "version": 1,
+    "repository": "lucianhanga/post-it-wall-council",
+    "authStatus": "pending-app",
+    "project": {
+      "ownerType": "user",
+      "owner": "lucianhanga",
+      "number": 26,
+      "id": "PVT_kwHOAGuRcs4BwiC4"
+    },
+    "fields": {
+      "status": {
+        "id": "PVTSSF_lAHOAGuRcs4BwiC4zhud7O0",
+        "categories": {
+          "todo": [
+            "c0041f7d"
+          ],
+          "inProgress": [
+            "def7bbff"
+          ],
+          "review": [
+            "ff1fec26"
+          ],
+          "blocked": [
+            "c5fc274c"
+          ],
+          "done": [
+            "dd3ec802"
+          ]
+        }
+      },
+      "iteration": {
+        "id": "PVTIF_lAHOAGuRcs4BwiC4zhud7TE"
+      },
+      "priority": {
+        "id": "PVTSSF_lAHOAGuRcs4BwiC4zhud7UA"
+      },
+      "estimate": {
+        "id": "PVTF_lAHOAGuRcs4BwiC4zhud7Ws"
+      }
+    },
+    "selectedIterationId": null,
+    "eligibility": {
+      "includePullRequests": false,
+      "includeDrafts": false,
+      "excludeParents": true,
+      "excludeLabels": []
+    },
+    "calendar": {
+      "timezone": "UTC",
+      "workdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "holidays": []
+    },
+    "refresh": {
+      "staleAfterSeconds": 900,
+      "maxItems": 2000
+    }
+  }
 }
