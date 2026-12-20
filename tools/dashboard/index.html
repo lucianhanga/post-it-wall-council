@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow | AI Council</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="hero">
+    <p class="eyebrow">GITHUB + OPENSPEC + CAO</p>
+    <h1>AI Council</h1>
+    <p>Live execution and delivery without another source of truth. Approval remains a human decision.</p>
+    <nav class="dashboard-nav" aria-label="Dashboard views">
+      <a href="#workflow" data-view="workflow" aria-current="page">Workflow</a>
+      <a href="#plan" data-view="plan">Plan</a>
+      <a href="#progress" data-view="progress">Progress</a>
+      <a href="#history" data-view="history">History</a>
+      <a href="#backlog" data-view="backlog">Backlog</a>
+      <a href="#agents" data-view="agents">Agents</a>
+      <a href="#activity" data-view="activity">Activity</a>
+      <a href="#review" data-view="review">Review</a>
+      <a href="#statistics" data-view="statistics">Statistics</a>
+    </nav>
+    <p id="connection-status" class="status-line" role="status" aria-live="polite">Connecting to CAO…</p>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="workflow-view" class="workflow dashboard-view" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <h2 id="workflow-title">Workflow</h2>
+        <p>Stages, decisions, quality evidence, and exact CAO terminal activity.</p>
+      </div>
+      <p id="workflow-status" class="status-line" role="status" aria-live="polite"></p>
+      <section id="bootstrap-card" class="delivery-panel bootstrap-card" aria-labelledby="bootstrap-title">
+        <h3 id="bootstrap-title">Product bootstrap</h3>
+        <p id="bootstrap-status" role="status" aria-live="polite">Bootstrap status: not started.</p>
+        <p id="bootstrap-details" class="status-line"></p>
+        <a id="bootstrap-review-link" href="#review" hidden>Open architecture review</a>
+        <section id="lifecycle-controls" class="lifecycle-controls" aria-labelledby="lifecycle-controls-title">
+          <h3 id="lifecycle-controls-title">Lifecycle actions</h3>
+          <form id="bootstrap-run-form" class="lifecycle-form">
+            <label for="bootstrap-run-name">Application name</label>
+            <input id="bootstrap-run-name" name="name" required maxlength="100" autocomplete="off">
+            <label for="bootstrap-run-description">Description</label>
+            <textarea id="bootstrap-run-description" name="description" rows="3" maxlength="4000" required></textarea>
+            <button type="submit">Start bootstrap</button>
+          </form>
+          <div id="bootstrap-resume-actions" class="plan-actions" hidden>
+            <button id="bootstrap-resume-button" type="button">Resume bootstrap</button>
+            <button id="bootstrap-reconcile-button" type="button" class="secondary-button">Reconcile missing session</button>
+          </div>
+          <form id="bootstrap-approve-form" class="lifecycle-form" hidden>
+            <label for="bootstrap-approver">Human approver</label>
+            <input id="bootstrap-approver" name="approver" required maxlength="200" autocomplete="name">
+            <label for="bootstrap-rationale">Approval rationale</label>
+            <textarea id="bootstrap-rationale" name="rationale" rows="3" maxlength="4000" required></textarea>
+            <label class="lifecycle-checkbox"><input id="bootstrap-approve-vision" name="approveVision" type="checkbox"> Also approve the exact vision</label>
+            <button type="submit">Approve architecture and generate plan</button>
+          </form>
+          <p id="lifecycle-action-status" class="plan-form-status" role="status" aria-live="polite"></p>
+          <div id="lifecycle-jobs" class="run-list" aria-label="Recent lifecycle jobs"></div>
+        </section>
+      </section>
+      <div id="workflow-stages" class="workflow-stages" hidden></div>
+      <details class="stage informational">
+        <summary>OpenSpec</summary>
+        <div class="stage-body">
+          <h3>Requirements and decisions</h3>
+          <p>Create the proposal, specifications, design and task list in your OpenSpec change. These artifacts remain the durable source of truth.</p>
+          <p>This node is informational; no approval state is inferred.</p>
+        </div>
+      </details>
+
+      <details class="stage informational">
+        <summary>Human approval</summary>
+        <div class="stage-body">
+          <h3>Your checkpoint</h3>
+          <p>Review and approve the specification before starting implementation. Review and approve the resulting pull request before merging.</p>
+          <p>GitHub and you own this gate—not the dashboard.</p>
+        </div>
+      </details>
+
+      <section id="execution" aria-labelledby="execution-title">
+        <div class="section-heading">
+          <h3 id="execution-title">Implementation</h3>
+          <p>Expand an agent to inspect its worktree and latest output.</p>
+        </div>
+        <div id="terminals" class="terminal-list"></div>
+        <p id="empty-state" class="empty-state">No CAO terminals yet. Launch an agent to see it here.</p>
+      </section>
+
+      <details class="stage informational">
+        <summary>Review</summary>
+        <div class="stage-body">
+          <h3>Verify before archive</h3>
+          <p>Compare the result against OpenSpec requirements, run the project checks, and inspect every worktree before preserving it in a branch or pull request.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="plan-view" class="dashboard-view" aria-labelledby="plan-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">LOCAL DEPENDENCY-AWARE BACKLOG</p>
+        <h2 id="plan-title">Plan</h2>
+        <p>Create and edit a small-product backlog, approve an exact revision, and preview publication. Nothing is written to GitHub.</p>
+      </div>
+      <p id="plan-status" class="status-line" role="status" aria-live="polite">Loading local plan…</p>
+      <section class="delivery-panel" aria-labelledby="milestones-title">
+        <h3 id="milestones-title">Milestones</h3>
+        <p>Group the walking skeleton into a release without giving the browser GitHub write access.</p>
+        <form id="milestone-create-form" class="plan-create-form" aria-labelledby="milestone-create-title">
+          <h4 id="milestone-create-title">Create milestone</h4>
+          <div class="plan-editor-grid">
+            <label for="milestone-create-key">Stable key</label><input id="milestone-create-key" name="key" data-field="key" required pattern="[A-Z][A-Z0-9]{0,15}-[0-9]{3}" placeholder="RELEASE-001" autocapitalize="none" spellcheck="false">
+            <label for="milestone-create-title-field">Title</label><input id="milestone-create-title-field" name="title" data-field="title" required maxlength="200">
+            <label for="milestone-create-due">Due date (optional)</label><input id="milestone-create-due" name="dueOn" data-field="dueOn" type="date">
+          </div>
+          <label for="milestone-create-description">Description</label><textarea id="milestone-create-description" name="description" data-field="description" rows="3" maxlength="4000"></textarea>
+          <button type="submit">Create milestone</button>
+          <span id="milestone-create-status" class="plan-form-status" role="status" aria-live="polite"></span>
+        </form>
+        <div id="milestone-items" class="plan-items milestone-items"></div>
+      </section>
+      <div class="planning-layout">
+        <section class="delivery-panel" aria-labelledby="plan-create-title">
+          <h3 id="plan-create-title">Create work item</h3>
+          <form id="plan-create-form" class="plan-create-form">
+            <div class="plan-editor-grid">
+              <label>Stable key<input name="key" data-field="key" required pattern="[A-Z][A-Z0-9]{0,15}-[0-9]{3}" placeholder="DOC-001"></label>
+              <label>Title<input name="title" data-field="title" required maxlength="200"></label>
+              <label>Kind<select name="kind" data-field="kind"><option value="epic">epic</option><option value="feature" selected>feature</option><option value="task">task</option></select></label>
+              <label>Priority<select name="priority" data-field="priority"><option value="low">low</option><option value="medium" selected>medium</option><option value="high">high</option><option value="urgent">urgent</option></select></label>
+              <label>Parent<input name="parent" data-field="parent" spellcheck="false" placeholder="Optional parent key"></label>
+              <label>Blocked by<input name="dependsOn" data-field="dependsOn" spellcheck="false" placeholder="DOC-001, DOC-002"></label>
+              <label for="plan-create-milestone">Milestone</label><select id="plan-create-milestone" name="milestone" data-field="milestone"><option value="">No milestone</option></select>
+            </div>
+            <label>Description / acceptance criteria<textarea name="description" data-field="description" rows="3" maxlength="4000"></textarea></label>
+            <button type="submit">Create item</button>
+            <span id="plan-create-status" class="plan-form-status" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+        <section class="delivery-panel plan-approval" aria-labelledby="plan-approval-title">
+          <h3 id="plan-approval-title">Exact-revision approval</h3>
+          <p id="plan-approval-status" class="status-chip">Approval: not-approved</p>
+          <form id="plan-approval-form">
+            <label>Human approver<input name="approver" required maxlength="200" autocomplete="name"></label>
+            <button type="submit">Approve current revision</button>
+            <span id="plan-approval-action-status" class="plan-form-status" role="status" aria-live="polite"></span>
+          </form>
+        </section>
+      </div>
+      <section class="delivery-panel" aria-labelledby="automation-title">
+        <h3 id="automation-title">Implementation and independent review</h3>
+        <p id="next-eligible">Checking the next eligible published issue…</p>
+        <form id="automation-form" class="lifecycle-form">
+          <label for="automation-issue">Issue</label>
+          <input id="automation-issue" name="issue" required autocomplete="off" placeholder="owner/repository#42">
+          <label for="automation-change">OpenSpec change (required when ambiguous)</label>
+          <input id="automation-change" name="change" autocomplete="off" placeholder="add-focused-change">
+          <label for="automation-session">Exact session for recovery (optional)</label>
+          <input id="automation-session" name="session" autocomplete="off" placeholder="council-m5-42-implementer-…">
+          <label class="lifecycle-checkbox"><input id="automation-reconcile" name="reconcile" type="checkbox"> Reconcile this exact session</label>
+          <div class="plan-actions">
+            <button type="submit" name="action" value="implement">Implement eligible issue</button>
+            <button type="submit" name="action" value="review" class="secondary-button">Review implementation</button>
+          </div>
+        </form>
+        <p id="automation-action-status" class="plan-form-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="delivery-panel" aria-labelledby="publication-title">
+        <h3 id="publication-title">Publish approved plan</h3>
+        <p id="publication-revision">The current plan revision is not approved.</p>
+        <button id="publish-plan-button" type="button" disabled>Publish approved plan</button>
+        <p id="publication-status" class="plan-form-status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="delivery-panel" aria-labelledby="pr-title">
+        <h3 id="pr-title">Pull request</h3>
+        <form id="pr-form" class="lifecycle-form">
+          <label for="pr-run-id">Exact implementation run ID</label>
+          <input id="pr-run-id" name="runId" required pattern="[a-f0-9]{64}" autocomplete="off" spellcheck="false" placeholder="64-character run ID">
+          <label for="pr-branch">Head branch</label>
+          <input id="pr-branch" name="branch" required autocomplete="off" placeholder="feature/example">
+          <label for="pr-base">Base branch</label>
+          <input id="pr-base" name="base" required autocomplete="off" value="main">
+          <label for="pr-title-field">Title</label>
+          <input id="pr-title-field" name="title" required maxlength="200" autocomplete="off">
+          <label for="pr-body">Description / verification evidence</label>
+          <textarea id="pr-body" name="body" rows="3" maxlength="4000"></textarea>
+          <label for="pr-number">PR number for merge</label>
+          <input id="pr-number" name="number" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" placeholder="83">
+          <label for="pr-head-sha">Exact head SHA for merge</label>
+          <input id="pr-head-sha" name="headSha" autocomplete="off" spellcheck="false" placeholder="40-character commit SHA (merge only)">
+          <p id="pr-check-status" class="plan-form-status" role="status" aria-live="polite">Merge requires exact head SHA and green required checks.</p>
+          <div class="plan-actions">
+            <button type="submit" name="action" value="pr-create">Create pull request</button>
+            <button type="submit" name="action" value="pr-merge" class="secondary-button" disabled>Merge PR when checks are green</button>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="plan-items-title">
+        <h3 id="plan-items-title">Work items</h3>
+        <div id="plan-items" class="plan-items"></div>
+      </section>
+      <section class="delivery-panel" aria-labelledby="plan-preview-title">
+        <h3 id="plan-preview-title">Publication preview</h3>
+        <p>Ordered operations only. Approval and preview never publish GitHub objects.</p>
+        <button id="plan-preview-button" type="button">Preview publication</button>
+        <pre role="region" aria-label="Publication operations" tabindex="0"><code id="plan-preview-content">No preview requested.</code></pre>
+      </section>
+      <section class="delivery-panel" aria-labelledby="plan-errors-title">
+        <h3 id="plan-errors-title">Plan diagnostics</h3>
+        <ul id="plan-errors" class="error-list"></ul>
+      </section>
+    </section>
+
+    <section id="progress-view" class="dashboard-view" aria-labelledby="progress-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">READ-ONLY GITHUB MIRROR</p>
+        <h2 id="progress-title">Progress</h2>
+        <p>Current issue counts and iteration context from the last complete host-run snapshot.</p>
+      </div>
+      <p id="delivery-status" class="status-line" role="status" aria-live="polite">No delivery data loaded.</p>
+      <div id="delivery-project" class="project-link"></div>
+      <dl id="delivery-context" class="metadata-grid"></dl>
+      <div id="delivery-counts" class="metric-grid" aria-label="Issue counts"></div>
+      <section class="delivery-panel" aria-labelledby="attention-title">
+        <h3 id="attention-title">Attention</h3>
+        <ul id="delivery-attention" class="attention-list"></ul>
+      </section>
+      <section class="delivery-panel" aria-labelledby="diagnostics-title">
+        <h3 id="diagnostics-title">Sync diagnostics</h3>
+        <ul id="delivery-errors" class="error-list"></ul>
+      </section>
+    </section>
+
+    <section id="history-view" class="dashboard-view" aria-labelledby="history-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">PROJECT-OWNED DELIVERY OBSERVATIONS</p>
+        <h2 id="history-title">History</h2>
+        <p>Explicit complete snapshots, count-based progress, and corrections. Missing baselines and time gaps are not zero activity.</p>
+      </div>
+      <div class="history-controls">
+        <label for="history-iteration">Iteration<select id="history-iteration" name="history-iteration"><option value="all">All work</option></select></label>
+        <label for="history-mode">Chart<select id="history-mode" name="history-mode"><option value="burndown">Burndown</option><option value="burnup">Burn-up</option></select></label>
+      </div>
+      <p id="history-status" class="status-line" role="status" aria-live="polite">Loading history…</p>
+      <div id="history-chart-container" class="delivery-panel"></div>
+      <section class="delivery-panel" aria-labelledby="history-table-title">
+        <h3 id="history-table-title">Accessible observation table</h3>
+        <div class="history-table-scroll">
+          <table id="history-table">
+            <caption>Exact counts at each complete observation</caption>
+            <thead><tr><th scope="col">Observed at</th><th scope="col">Total</th><th scope="col">Done</th><th scope="col">Remaining</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="planning-layout">
+        <section class="delivery-panel" aria-labelledby="history-events-title">
+          <h3 id="history-events-title">Scope and corrections</h3>
+          <ul id="history-events" class="attention-list"></ul>
+        </section>
+        <section class="delivery-panel" aria-labelledby="history-points-title">
+          <h3 id="history-points-title">Numeric point coverage</h3>
+          <p id="history-points">Points unavailable until mapping and numeric coverage are verified.</p>
+        </section>
+      </div>
+      <section class="delivery-panel" aria-labelledby="history-errors-title">
+        <h3 id="history-errors-title">History diagnostics</h3>
+        <ul id="history-errors" class="error-list"></ul>
+      </section>
+    </section>
+
+    <section id="backlog-view" class="dashboard-view" aria-labelledby="backlog-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">ELIGIBLE ISSUES</p>
+        <h2 id="backlog-title">Backlog</h2>
+        <p>Filter the current repository-scoped snapshot. GitHub remains the authority.</p>
+      </div>
+      <search>
+        <form id="backlog-filters" class="backlog-filters" action="#backlog" method="get">
+          <div class="filter-field">
+            <label for="filter-iteration">Iteration</label>
+            <select id="filter-iteration" name="iteration"><option value="">All iterations</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status"><option value="">All statuses</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-priority">Priority</label>
+            <select id="filter-priority" name="priority"><option value="">All priorities</option></select>
+          </div>
+          <button type="submit">Apply filters</button>
+        </form>
+      </search>
+      <p id="backlog-status" class="status-line" role="status" aria-live="polite"></p>
+      <div id="backlog-groups" class="backlog-groups"></div>
+    </section>
+
+    <section id="agents-view" class="dashboard-view" aria-labelledby="agents-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">EXACT-RUN WORKSPACES</p>
+        <h2 id="agents-title">Agents</h2>
+        <p>Linked issue and OpenSpec work, exact CAO identity, and current/past run metadata.</p>
+      </div>
+      <p id="agents-status" class="status-line" role="status" aria-live="polite">No linked agent runs loaded.</p>
+      <details class="stage informational">
+        <summary>Link an exact run manually</summary>
+        <div class="stage-body">
+          <p>Inspect the current identity, then use the shown incarnation in the link command. No browser write or agent launch occurs.</p>
+          <pre><code>python3 tools/council_runs.py show --terminal &lt;terminal-id&gt;
+python3 tools/council_runs.py link --terminal &lt;terminal-id&gt; --incarnation &lt;current-incarnation&gt; --issue owner/name#42 --change add-safe-agent-workspaces --role implementer</code></pre>
+        </div>
+      </details>
+      <section class="delivery-panel" aria-labelledby="current-runs-title">
+        <h3 id="current-runs-title">Current runs</h3>
+        <div id="current-runs" class="run-groups"></div>
+      </section>
+      <section class="delivery-panel" aria-labelledby="past-runs-title">
+        <h3 id="past-runs-title">Past and unavailable runs</h3>
+        <div id="past-runs" class="run-groups"></div>
+      </section>
+      <section class="delivery-panel" aria-labelledby="run-errors-title">
+        <h3 id="run-errors-title">Record diagnostics</h3>
+        <ul id="run-errors" class="error-list"></ul>
+      </section>
+    </section>
+
+    <section id="activity-view" class="dashboard-view" aria-labelledby="activity-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">LIVE PROVIDER ACTIVITY</p>
+        <h2 id="activity-title">Activity</h2>
+        <p>Incremental provider output and exact CAO identity/status. Output chunks are not token counts or a guaranteed complete transcript.</p>
+      </div>
+      <p><a id="activity-workflow-link" href="#workflow">Open Workflow for lifecycle events and follow-up communication states</a></p>
+      <p id="activity-status" class="status-line" role="status" aria-live="polite">No current agent activity loaded.</p>
+      <p id="activity-empty" class="empty-state">Start or resume work to see current provider activity. Historical output is unavailable when CAO no longer retains the exact terminal.</p>
+      <div id="activity-agents" class="run-list"></div>
+    </section>
+
+    <section id="review-view" class="dashboard-view" aria-labelledby="review-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">INDEPENDENT ARCHITECTURE COUNCIL</p>
+        <h2 id="review-title">Review</h2>
+        <p>Exact-revision Claude Code and Codex findings, Kimi synthesis, and explicit human resolution.</p>
+      </div>
+      <p id="review-status" class="status-line" role="status" aria-live="polite">No architecture reviews loaded.</p>
+      <details class="stage informational">
+        <summary>How review evidence is recorded</summary>
+        <div class="stage-body">
+          <p>Use <code>tools/council_review.py</code> to bind the exact blueprint and reviewer runs. This view is read-only; no agent status is human approval.</p>
+          <p>Changed blueprints remain visible as historical/stale. Missing or failed providers and material disagreement require escalation.</p>
+        </div>
+      </details>
+      <div id="review-list" class="review-list"></div>
+      <section class="delivery-panel" aria-labelledby="review-errors-title">
+        <h3 id="review-errors-title">Record diagnostics</h3>
+        <ul id="review-errors" class="error-list"></ul>
+      </section>
+    </section>
+
+    <section id="statistics-view" class="dashboard-view" aria-labelledby="statistics-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">EXACT-RUN EVIDENCE · NO AGENT RANKINGS</p>
+        <h2 id="statistics-title">Statistics</h2>
+        <p>Provider/role/health, duration censoring, and observed parallelism. Missing evidence is unknown, never zero.</p>
+      </div>
+      <p id="statistics-status" class="status-line" role="status" aria-live="polite">Loading exact-run statistics…</p>
+      <div class="planning-layout">
+        <section class="delivery-panel" aria-labelledby="provider-title"><h3 id="provider-title">Current providers</h3><table id="provider-table"><thead><tr><th scope="col">Provider</th><th scope="col">Runs</th></tr></thead><tbody></tbody></table></section>
+        <section class="delivery-panel" aria-labelledby="role-title"><h3 id="role-title">Current roles</h3><table id="role-table"><thead><tr><th scope="col">Role</th><th scope="col">Runs</th></tr></thead><tbody></tbody></table></section>
+      </div>
+      <section class="delivery-panel" aria-labelledby="health-title"><h3 id="health-title">Current run health</h3><table id="health-table"><thead><tr><th scope="col">State</th><th scope="col">Runs</th></tr></thead><tbody></tbody></table></section>
+      <section class="delivery-panel" aria-labelledby="duration-title"><h3 id="duration-title">Duration coverage</h3><p id="duration-summary">unknown</p></section>
+      <section class="delivery-panel" aria-labelledby="parallelism-title">
+        <h3 id="parallelism-title">Observed parallelism</h3>
+        <div id="parallelism-chart-container"></div>
+        <p id="parallelism-summary">unknown</p>
+        <div class="history-table-scroll"><table id="parallelism-table" tabindex="0"><caption>Processing counts at explicit observations</caption><thead><tr><th scope="col">Observed at</th><th scope="col">Processing</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="delivery-panel" aria-labelledby="delivery-summary-title"><h3 id="delivery-summary-title">Frozen delivery history</h3><p id="delivery-summary">unknown</p></section>
+      <div class="planning-layout">
+        <section class="delivery-panel"><h3>Verified PR/CI evidence</h3><p id="pr-ci-status">unavailable</p></section>
+        <section class="delivery-panel"><h3>Provider usage and cost</h3><p id="usage-status">unavailable</p></section>
+      </div>
+      <section class="delivery-panel" aria-labelledby="statistics-errors-title"><h3 id="statistics-errors-title">Statistics diagnostics</h3><ul id="statistics-errors" class="error-list"></ul></section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local dashboard · Output shown as text · CAO memory disabled · GitHub sync is host-run only</p>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
